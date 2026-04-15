@@ -66,6 +66,10 @@
                     <span class="nav-icon">📝</span>
                     <span class="nav-text">Debt Records</span>
                 </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </a>
             </nav>
         </aside>
 
@@ -365,6 +369,53 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="card">
+                    <h2>Account Settings</h2>
+                    
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h3>User Information</h3>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="displayUsername" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Role</label>
+                                <input type="text" id="displayRole" class="form-control" readonly>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Change Password</h3>
+                            <form id="changePasswordForm">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password *</label>
+                                    <input type="password" id="currentPassword" class="form-control" required autocomplete="current-password">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="newPassword">New Password *</label>
+                                    <input type="password" id="newPassword" class="form-control" required minlength="6" autocomplete="new-password">
+                                    <small class="form-text">Minimum 6 characters</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password *</label>
+                                    <input type="password" id="confirmPassword" class="form-control" required minlength="6" autocomplete="new-password">
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Update Password</button>
+                                    <button type="reset" class="btn btn-secondary">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </section>

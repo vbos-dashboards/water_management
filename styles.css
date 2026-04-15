@@ -1361,6 +1361,80 @@ tbody tr:last-child td:last-child {
     border: none;
 }
 
+/* ===== SETTINGS PAGE STYLES ===== */
+.settings-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.settings-section {
+    background: var(--background-light);
+    border-radius: var(--radius-md);
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.settings-section h3 {
+    color: var(--dark-blue);
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-section h3::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(180deg, var(--primary-blue), var(--light-blue));
+    border-radius: 2px;
+}
+
+.settings-section .form-group {
+    margin-bottom: 20px;
+}
+
+.settings-section .form-control[readonly] {
+    background-color: #f5f7fa;
+    border-color: #dfe3e8;
+    cursor: not-allowed;
+    color: #6c757d;
+}
+
+.settings-section .form-text {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.form-actions .btn {
+    min-width: 140px;
+}
+
+.settings-section .btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: white;
+}
+
+.settings-section .btn-secondary:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #4e555b 100%);
+    transform: translateY(-2px);
+}
+
 /* Print Styles */
 @media print {
 

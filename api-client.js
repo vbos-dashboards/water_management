@@ -218,6 +218,26 @@ function showNotification(message, type = 'success') {
     }, 3000);
 }
 
+// ==================== AUTHENTICATION ====================
+
+async function loginUser(username, password) {
+    return await apiRequest('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password })
+    });
+}
+
+async function changePassword(username, currentPassword, newPassword) {
+    return await apiRequest('/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ 
+            username, 
+            currentPassword, 
+            newPassword 
+        })
+    });
+}
+
 // ==================== HEALTH CHECK ====================
 
 async function checkDatabaseConnection() {
@@ -262,6 +282,10 @@ window.apiClient = {
 
     // Summary
     fetchSummary,
+
+    // Authentication
+    loginUser,
+    changePassword,
 
     // Notifications
     showSuccessNotification,

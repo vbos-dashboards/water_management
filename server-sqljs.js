@@ -310,6 +310,79 @@ app.get('/api/summary', (req, res) => {
     }
 });
 
+// ==================== AUTHENTICATION API ====================
+
+// Login endpoint
+app.post('/api/auth/login', (req, res) => {
+    try {
+        const { username, password } = req.body;
+        
+        if (!username || !password) {
+            return res.status(400).json({ error: 'Username and password required' });
+        }
+
+        const user = database.get(
+            'SELECT id, username, role FROM users WHERE username = ? AND password = ?',
+            [username, password]
+        );
+
+        if (!user) {
+            return res.status(401).json({ error: 'Invalid username or password' });
+        }
+
+        res.json({ 
+            success: true,
+            user: {
+                id: user.id,
+                username: user.username,
+                role: user.role
+            }
+        });
+    } catch (error) {
+        console.error('Error during login:', error);
+        res.status(500).json({ error: 'Login failed' });
+    }
+});
+
+// Change password endpoint
+app.post('/api/auth/change-password', (req, res) => {
+    try {
+        const { username, currentPassword, newPassword } = req.body;
+        
+        if (!username || !currentPassword || !newPassword) {
+            return res.status(400).json({ error: 'All fields are required' });
+        }
+
+        if (newPassword.length < 6) {
+            return res.status(400).json({ error: 'New password must be at least 6 characters' });
+        }
+
+        // Verify current password
+        const user = database.get(
+            'SELECT id FROM users WHERE username = ? AND password = ?',
+            [username, currentPassword]
+        );
+
+        if (!user) {
+            return res.status(401).json({ error: 'Current password is incorrect' });
+        }
+
+        // Update password
+        database.run(
+            'UPDATE users SET password = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
+            [newPassword, user.id]
+        );
+
+        res.json({ 
+            success: true,
+            message: 'Password changed successfully' 
+        });
+    } catch (error) {
+        console.error('Error changing password:', error);
+        res.status(500).json({ error: 'Failed to change password' });
+    }
+});
+
 // ==================== HEALTH CHECK ====================
 
 app.get('/api/health', (req, res) => {

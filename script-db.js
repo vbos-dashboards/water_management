@@ -379,6 +379,108 @@ function updateChartsIfActive() {
     }
 }
 
+// ========== SETTINGS SECTION ==========
+
+// Load user info in settings section
+function loadUserSettings() {
+    const username = localStorage.getItem('slc_user') || sessionStorage.getItem('slc_user');
+    
+    if (username) {
+        const displayUsername = document.getElementById('displayUsername');
+        const displayRole = document.getElementById('displayRole');
+        
+        if (displayUsername) {
+            displayUsername.value = username;
+        }
+        
+        if (displayRole) {
+            // Set role based on username (this matches our default users)
+            let role = 'User';
+            if (username === 'admin') role = 'Administrator';
+            else if (username === 'slc' || username === 'manager') role = 'Manager';
+            
+            displayRole.value = role;
+        }
+    }
+}
+
+// Handle password change form
+const changePasswordForm = document.getElementById('changePasswordForm');
+if (changePasswordForm) {
+    changePasswordForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const username = localStorage.getItem('slc_user') || sessionStorage.getItem('slc_user');
+        const currentPassword = document.getElementById('currentPassword').value;
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        // Validation
+        if (!username) {
+            apiClient.showErrorNotification('User session not found. Please login again.');
+            return;
+        }
+
+        if (newPassword.length < 6) {
+            apiClient.showErrorNotification('New password must be at least 6 characters long');
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            apiClient.showErrorNotification('New password and confirmation do not match');
+            return;
+        }
+
+        if (currentPassword === newPassword) {
+            apiClient.showErrorNotification('New password must be different from current password');
+            return;
+        }
+
+        try {
+            apiClient.showLoadingState();
+
+            const result = await apiClient.changePassword(username, currentPassword, newPassword);
+
+            apiClient.hideLoadingState();
+            apiClient.showSuccessNotification(result.message || 'Password changed successfully!');
+
+            // Clear the form
+            changePasswordForm.reset();
+
+            // Optional: Logout user after password change
+            setTimeout(() => {
+                const shouldLogout = confirm('Password changed successfully! Would you like to logout and login with your new password?');
+                if (shouldLogout) {
+                    localStorage.removeItem('slc_auth');
+                    localStorage.removeItem('slc_user');
+                    sessionStorage.removeItem('slc_auth');
+                    sessionStorage.removeItem('slc_user');
+                    window.location.href = 'login.html';
+                }
+            }, 500);
+
+        } catch (error) {
+            apiClient.hideLoadingState();
+            apiClient.showErrorNotification(error.message || 'Failed to change password');
+        }
+    });
+}
+
+// Load user settings when settings section becomes active
+document.addEventListener('DOMContentLoaded', function() {
+    // Listen for navigation to settings section
+    const settingsNavItem = document.querySelector('[data-section="settings"]');
+    if (settingsNavItem) {
+        settingsNavItem.addEventListener('click', loadUserSettings);
+    }
+    
+    // Also load on initial page load if settings section exists
+    const settingsSection = document.getElementById('settings');
+    if (settingsSection && settingsSection.classList.contains('active')) {
+        loadUserSettings();
+    }
+});
+
 // Show error message in UI
 function showErrorMessage(message) {
     const mainContent = document.querySelector('.main-content');

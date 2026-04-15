@@ -12,6 +12,15 @@ async function initDb() {
         console.log('Creating tables...');
         
         const schema = `
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT UNIQUE NOT NULL,
+                password TEXT NOT NULL,
+                role TEXT DEFAULT 'user',
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            );
+
             CREATE TABLE IF NOT EXISTS purchases (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 date TEXT NOT NULL,
@@ -51,10 +60,32 @@ async function initDb() {
             CREATE INDEX IF NOT EXISTS idx_sales_date ON sales(date);
             CREATE INDEX IF NOT EXISTS idx_debts_date ON debts(date);
             CREATE INDEX IF NOT EXISTS idx_debts_status ON debts(status);
+            CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
         `;
 
         database.execBatch(schema);
-        console.log('✅ Created tables: purchases, sales, debts');
+        
+        // Insert default users if table is empty
+        const userCount = database.get('SELECT COUNT(*) as count FROM users');
+        if (userCount.count === 0) {
+            console.log('Creating default user accounts...');
+            // Simple password storage (in production, use bcrypt or similar)
+            database.run(
+                'INSERT INTO users (username, password, role) VALUES (?, ?, ?)',
+                ['admin', 'admin123', 'admin']
+            );
+            database.run(
+                'INSERT INTO users (username, password, role) VALUES (?, ?, ?)',
+                ['slc', 'water2026', 'manager']
+            );
+            database.run(
+                'INSERT INTO users (username, password, role) VALUES (?, ?, ?)',
+                ['manager', 'manager123', 'manager']
+            );
+            console.log('✅ Created default users: admin, slc, manager');
+        }
+        
+        console.log('✅ Created tables: users, purchases, sales, debts');
         console.log('✅ Created indexes for optimized queries');
 
         // Check if we should insert sample data
