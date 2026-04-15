@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - SLC Water Records</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 
 <body>
@@ -37,8 +39,10 @@
                 <a href="#" class="nav-item active" data-section="overview">
                     <span class="nav-icon">📊</span>
                     <span class="nav-text">Dashboard</span>
-                </a>
-                <a href="#" class="nav-item" data-section="purchase">
+                </a> <a href="#" class="nav-item" data-section="analytics">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Analytics</span>
+                </a> <a href="#" class="nav-item" data-section="purchase">
                     <span class="nav-icon">📦</span>
                     <span class="nav-text">Record Purchase</span>
                 </a>
@@ -55,7 +59,7 @@
                     <span class="nav-text">Purchase History</span>
                 </a>
                 <a href="#" class="nav-item" data-section="sales-history">
-                    <span class="nav-icon">📈</span>
+                    <span class="nav-icon">�</span>
                     <span class="nav-text">Sales History</span>
                 </a>
                 <a href="#" class="nav-item" data-section="debt-records">
@@ -107,6 +111,77 @@
                         <div class="summary-item">
                             <div class="summary-label">Total Customers in Debt</div>
                             <div class="summary-value" id="debtCount">0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="content-section">
+                <div class="card">
+                    <h2>📊 Sales & Revenue Analytics</h2>
+                    <p class="text-muted mb-3">Visual insights into your water sales trends and performance</p>
+
+                    <!-- Time Period Filter -->
+                    <div class="flex-between mb-3">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="chartPeriod">View Period:</label>
+                            <select id="chartPeriod" class="chart-filter">
+                                <option value="7">Last 7 Days</option>
+                                <option value="14">Last 14 Days</option>
+                                <option value="30" selected>Last 30 Days</option>
+                                <option value="60">Last 60 Days</option>
+                                <option value="90">Last 90 Days</option>
+                                <option value="all">All Time</option>
+                            </select>
+                        </div>
+                        <button id="refreshCharts" class="btn btn-primary">
+                            🔄 Refresh Charts
+                        </button>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <!-- Sales Trend Chart -->
+                        <div class="chart-container">
+                            <h3>💰 Sales Revenue Trend</h3>
+                            <canvas id="salesTrendChart"></canvas>
+                        </div>
+
+                        <!-- Bottles Sold Chart -->
+                        <div class="chart-container">
+                            <h3>🍶 Bottles Sold Over Time</h3>
+                            <canvas id="bottlesSoldChart"></canvas>
+                        </div>
+
+                        <!-- Inventory Chart -->
+                        <div class="chart-container">
+                            <h3>📦 Inventory Movement</h3>
+                            <canvas id="inventoryChart"></canvas>
+                        </div>
+
+                        <!-- Profit Analysis Chart -->
+                        <div class="chart-container">
+                            <h3>📈 Revenue vs Investment</h3>
+                            <canvas id="profitChart"></canvas>
+                        </div>
+
+                        <!-- Monthly Comparison Chart -->
+                        <div class="chart-container chart-full-width">
+                            <h3>📅 Monthly Sales Comparison</h3>
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+
+                        <!-- Debt Status Pie Chart -->
+                        <div class="chart-container">
+                            <h3>💳 Debt Status Distribution</h3>
+                            <canvas id="debtPieChart"></canvas>
+                        </div>
+
+                        <!-- Average Sale Chart -->
+                        <div class="chart-container">
+                            <h3>🎯 Average Sale Per Transaction</h3>
+                            <canvas id="avgSaleChart"></canvas>
                         </div>
                     </div>
                 </div>
@@ -344,15 +419,24 @@
                     // Add active class to clicked nav item and corresponding section
                     this.classList.add('active');
                     document.getElementById(targetSection).classList.add('active');
+
+                    // Initialize charts when analytics section is opened
+                    if (targetSection === 'analytics') {
+                        // Small delay to ensure canvas elements are rendered
+                        setTimeout(() => {
+                            if (typeof renderAllCharts === 'function') {
+                                renderAllCharts();
+                            }
+                        }, 100);
+                    }
                 });
             });
         }
     </script>
     <script src="script.js"></script>
+    <script src="charts.js"></script>
 </body>
 
 </html>
-<script src="script.js"></script>
-</body>
 
 </html>

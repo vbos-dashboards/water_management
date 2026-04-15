@@ -44,6 +44,15 @@ function saveData() {
     localStorage.setItem('waterSalesData', JSON.stringify(salesData));
     localStorage.setItem('waterPurchaseData', JSON.stringify(purchaseData));
     localStorage.setItem('waterDebtData', JSON.stringify(debtData));
+
+    // Update charts if analytics section is active
+    if (typeof renderAllCharts === 'function') {
+        const analyticsSection = document.getElementById('analytics');
+        if (analyticsSection && analyticsSection.classList.contains('active')) {
+            const period = document.getElementById('chartPeriod')?.value || '30';
+            renderAllCharts(period);
+        }
+    }
 }
 
 // Handle purchase form submission
