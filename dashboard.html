@@ -433,10 +433,12 @@
             });
         }
     </script>
-    <script src="script.js"></script>
+    <!-- Load API Client first (handles database communication) -->
+    <script src="api-client.js"></script>
+    <!-- Load Database Script (replaces localStorage with SQLite) -->
+    <script src="script-db.js"></script>
+    <!-- Load Charts for Analytics -->
     <script src="charts.js"></script>
 </body>
-
-</html>
 
 </html>

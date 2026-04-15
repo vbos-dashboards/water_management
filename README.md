@@ -1,6 +1,13 @@
 # SLC Water Records Management System
 
-A professional, secure web application for tracking water sales and inventory with a beautiful blue-themed interface matching the SLC brand.
+A professional, full-stack web application for tracking water sales and inventory with a beautiful blue-themed interface and SQLite database backend.
+
+## ✨ Latest Updates
+
+🎉 **Database Backend Live!** - Now using SQLite for persistent data storage  
+📊 **Analytics Dashboard** - 7 interactive charts for sales trends and insights  
+🚀 **REST API** - Full CRUD operations via Express server  
+💾 **Reliable Storage** - No more localStorage - production-ready database
 
 ## 🎨 Features
 
@@ -8,46 +15,160 @@ A professional, secure web application for tracking water sales and inventory wi
 - 🔐 **Secure Login System** - Authentication required to access dashboard
 - 📦 **Inventory Management** - Log carton purchases with supplier tracking
 - 📝 **Sales Tracking** - Record sales with customer information
-- 📊 **Real-time Analytics** - Live stock levels and profit calculations
+- 💳 **Debt Management** - Track customer debts with payment status
+- 📊 **Real-time Analytics** - 7 interactive Chart.js visualizations
 - 💰 **Financial Dashboard** - Revenue, investment, and net profit at a glance
-- 📋 **Complete History** - Separate purchase and sales tables
+- 📋 **Complete History** - Separate purchase, sales, and debt tables
 - ⚠️ **Stock Alerts** - Prevents overselling with inventory checks
-- 💾 **Auto-Save** - Browser local storage for data persistence
+- 💾 **SQLite Database** - Persistent data storage with sql.js
+- 🌐 **REST API** - Full backend with Express server
 - 📱 **Responsive Design** - Works on all devices
 
 ## 🚀 Quick Start
 
-### 1. Access the Application
-- Open `index.html` in your browser
-- You'll see the SLC Water Records landing page
-- Click "Get Started" to proceed
+### 1. Install Dependencies
 
-### 2. Login
+```powershell
+npm install
+```
+
+**✅ No build tools required!** Uses pure JavaScript sql.js
+
+### 2. Initialize Database
+
+```powershell
+# Create database with sample data
+npm run init-db -- --with-sample-data
+
+# Or create empty database
+npm run init-db
+```
+
+### 3. Start Server
+
+```powershell
+# Production mode
+npm start
+
+# Development mode (auto-reload)
+npm run dev
+```
+
+Server runs at: **http://localhost:3000**
+
+### 4. Access Application
+
+Open in browser: **http://localhost:3000/dashboard.html**
+
 **Demo Credentials:**
 - Username: `admin` | Password: `admin123`
 - Username: `slc` | Password: `water2026`
 - Username: `manager` | Password: `manager123`
 
-### 3. Use the Dashboard
-- Record carton purchases to build inventory
-- Make sales (system checks stock availability)
-- View real-time analytics and reports
-- Logout when done
-
 ## 📁 File Structure
 
 ```
 water/
-├── index.html          - Landing page
-├── login.html          - Login page
-├── dashboard.html      - Main dashboard
-├── styles.css          - Blue-themed styles
-├── auth.js            - Authentication logic
-├── script.js          - Dashboard functionality
-├── logo.svg           - Fallback logo
-├── logo.png           - Your custom logo (optional)
-└── README.md          - Documentation
+├── index.html              - Landing page
+├── login.html              - Login page
+├── dashboard.html          - Main dashboard
+├── styles.css              - Professional blue theme
+├── auth.js                 - Authentication logic
+├── server-sqljs.js         - Express API server ⭐
+├── database.js             - sql.js database wrapper ⭐
+├── init-database-sqljs.js  - Database initialization ⭐
+├── api-client.js           - Frontend API layer ⭐
+├── script-db.js            - Database-enabled logic ⭐
+├── charts.js               - Analytics visualizations
+├── water_management.db     - SQLite database file ⭐
+├── package.json            - Node.js dependencies
+├── logo.svg                - Fallback logo
+├── logo.png                - Custom logo (optional)
+└── README.md               - Documentation
 ```
+
+⭐ = New database-related files
+
+## 📊 Analytics Dashboard
+
+### 7 Interactive Charts
+
+1. **Sales Trend** - Daily revenue over time (line chart)
+2. **Bottles Sold** - Weekly bottle quantities (bar chart)
+3. **Inventory Movement** - Stock levels over time (line chart)
+4. **Revenue vs Investment** - Profit comparison (dual bar chart)
+5. **Monthly Comparison** - Sales vs purchases by month (dual-axis)
+6. **Debt Status** - Paid vs unpaid distribution (doughnut chart)
+7. **Average Sale** - Weekly transaction averages (bar chart)
+
+**Time Period Filters:** 7, 14, 30, 60, 90 days, or all time
+
+## 🌐 REST API Endpoints
+
+### Purchases
+```
+GET    /api/purchases          - List all purchases
+GET    /api/purchases/:id      - Get single purchase
+POST   /api/purchases          - Create new purchase
+DELETE /api/purchases/:id      - Delete purchase
+```
+
+### Sales
+```
+GET    /api/sales              - List all sales
+GET    /api/sales/:id          - Get single sale
+POST   /api/sales              - Create new sale
+DELETE /api/sales/:id          - Delete sale
+```
+
+### Debts
+```
+GET    /api/debts              - List all debts
+GET    /api/debts/:id          - Get single debt
+POST   /api/debts              - Create new debt
+PATCH  /api/debts/:id/pay      - Mark debt as paid
+DELETE /api/debts/:id          - Delete debt
+```
+
+### Dashboard
+```
+GET    /api/summary            - Dashboard statistics
+GET    /api/health             - Server health check
+```
+
+## 💾 Database Schema
+
+### Purchases Table
+- `id` - Auto-increment primary key
+- `date` - Purchase date
+- `cartons` - Number of cartons
+- `bottles_per_carton` - Bottles per carton
+- `total_bottles` - Calculated total
+- `cost_per_carton` - Cost per carton (VT)
+- `total_cost` - Calculated total cost
+- `supplier` - Supplier name
+- `created_at` - Timestamp
+
+### Sales Table
+- `id` - Auto-increment primary key
+- `date` - Sale date
+- `quantity` - Number of bottles
+- `price_per_bottle` - Price per bottle (VT)
+- `total_price` - Calculated total
+- `customer` - Customer name
+- `created_at` - Timestamp
+
+### Debts Table
+- `id` - Auto-increment primary key
+- `date` - Debt date
+- `customer_name` - Customer name
+- `amount` - Debt amount (VT)
+- `quantity` - Number of bottles
+- `notes` - Additional notes
+- `status` - 'paid' or 'unpaid'
+- `paid_date` - Payment date
+- `created_at` - Timestamp
+- `updated_at` - Last update timestamp
 
 ## 🎨 Brand Colors
 
@@ -56,85 +177,86 @@ The app uses SLC brand colors:
 - **Secondary Blue**: #2874d6  
 - **Accent Cyan**: #00b4d8
 - **Dark Blue**: #0d3d6b
+- **Teal Accent**: #38b2ac
 
-### Custom Logo
+## 🔒 Technology Stack
 
-To use your own SLC logo:
-1. Save your logo as `logo.png`
-2. Place it in the water folder
-3. Recommended: 500x500px, transparent background
-4. The app will fall back to SVG logo if PNG not found
+**Frontend:**
+- HTML5, CSS3, JavaScript (vanilla)
+- Chart.js v4.4.0 for data visualization
+- Responsive design with CSS Grid & Flexbox
 
-## 💾 Data Storage
+**Backend:**
+- Node.js with Express.js
+- sql.js (pure JavaScript SQLite)
+- CORS enabled for API access
+- Body-parser for JSON handling
 
-- All data stored in browser's localStorage
-- No server required
-- Completely private and offline
-- Data persists across sessions
-- Remember to backup important data
-
-## 🔒 Security
-
-- Login required for dashboard access
-- Session management with "Remember me"
-- Client-side auth (for demo - use server-side in production)
+**Database:**
+- SQLite via sql.js
+- No build tools required
+- Persistent file storage
+- ACID compliance
 
 ## 💡 Pro Tips
 
-1. **First Time Setup**: Record purchases before making sales
-2. **Quick Entry**: Date fields default to today
-3. **Stock Management**: System auto-calculates inventory levels
-4. **Profit Tracking**: Green = profit, Red = loss
-5. **Offline Mode**: Works without internet once loaded
-6. **Mobile Friendly**: Full functionality on phones/tablets
+1. **First Time**: Initialize database with sample data: `npm run init-db -- --with-sample-data`
+2. **Development**: Use `npm run dev` for auto-reload on code changes
+3. **Backup**: Copy `water_management.db` file regularly
+4. **Reset**: Delete database file and run `npm run init-db` to start fresh
+5. **API Testing**: Use PowerShell `Invoke-RestMethod` or Postman
+6. **Charts**: Click period filter (7/14/30/60/90 days) to change time range
+7. **Production**: Keep server running with PM2 or similar process manager
 
-## 🛠️ Technical Details
+## 🛠️ Development
 
-- Pure HTML, CSS, and JavaScript
-- No dependencies or frameworks
-- Modern browser required (Chrome, Firefox, Edge, Safari)
-- LocalStorage for data persistence
-- Responsive CSS Grid layout
+### Start Development Server
 
-## 📊 Dashboard Features
+```powershell
+npm run dev
+```
 
-### Purchase Recording
-- Date selection
-- Number of cartons
-- Bottles per carton (default: 12)
-- Cost per carton
-- Supplier information
+Server auto-restarts on file changes.
 
-### Sales Recording  
-- Date selection
-- Quantity (bottles)
-- Price per bottle
-- Customer name (optional)
-- Stock validation
+### Database Management
 
-### Analytics Display
-- Current stock level
-- Total bottles sold
-- Total revenue
-- Total cartons purchased
-- Total investment
-- Net profit/loss
+```powershell
+# View database location
+dir water_management.db
 
-## 🔄 Workflow
+# Backup database
+Copy-Item water_management.db backup_$(Get-Date -Format 'yyyy-MM-dd').db
 
-1. **Purchase** → Add cartons to inventory
-2. **Stock** → System tracks available bottles
-3. **Sell** → Record sales (checked against stock)
-4. **Monitor** → View profit and performance
-5. **Adjust** → Delete errors, clear data if needed
+# Reset database
+Remove-Item water_management.db
+npm run init-db
+```
+
+### Testing API
+
+```powershell
+# Get all sales
+Invoke-RestMethod http://localhost:3000/api/sales | ConvertTo-Json
+
+# Create new sale
+$sale = @{
+    date = "2026-04-16"
+    quantity = 10
+    pricePerBottle = 1.50
+    customer = "Test Customer"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri http://localhost:3000/api/sales -Method POST -Body $sale -ContentType "application/json"
+```
 
 ## 📱 Mobile Support
 
 Fully responsive design:
 - Touch-friendly buttons
 - Readable on small screens
-- Swipeable tables
-- Mobile-optimized forms
+- Horizontal scrollable sidebar on mobile
+- Mobile-optimized charts
+- Responsive tables
 
 ## ⚙️ Browser Compatibility
 
@@ -143,21 +265,42 @@ Fully responsive design:
 - ✅ Edge 90+
 - ✅ Safari 14+
 
+## 📚 Documentation
+
+- [DATABASE_SETUP.md](DATABASE_SETUP.md) - Complete database setup guide
+- [ROUTES.md](ROUTES.md) - Navigation and routing details
+- [ANALYTICS.md](ANALYTICS.md) - Charts and analytics documentation
+- [SUCCESS.md](SUCCESS.md) - Installation success confirmation
+
+## 🔧 Troubleshooting
+
+### Server won't start
+```powershell
+# Check port 3000
+netstat -ano | findstr :3000
+# Kill if needed
+taskkill /PID <PID> /F
+```
+
+### Database errors
+```powershell
+# Reset database
+Remove-Item water_management.db
+npm run init-db
+```
+
+### Frontend not loading data
+1. Ensure server is running: `npm start`
+2. Check console for errors (F12)
+3. Test API: `Invoke-RestMethod http://localhost:3000/api/health`
+
+## 📄 License
+
+MIT License - Free to use and modify
+
 ---
 
-**© 2026 SLC Water Records Management** | Built for efficient water sales tracking
-# Water Sales Recording System
-
-A simple, user-friendly web application for tracking sales of 1.5 liter water bottles.
-
-## Features
-
-- � **Record Purchases**: Log carton purchases with quantity, bottles per carton, cost, and supplier information
-- 📝 **Record Sales**: Easily log each sale with date, quantity, price, and customer information
-- 📊 **Inventory Tracking**: Real-time stock levels that automatically update with purchases and sales
-- 💰 **Financial Summary**: View total bottles sold, revenue, investment, and net profit at a glance
-- 📋 **Complete History**: Separate tables for purchases and sales with delete functionality
-- ⚠️ **Stock Alerts**: Prevents overselling by checking available inventory before recording sales
+**© 2026 SLC Water Records Management** | Built for efficient water sales tracking with professional database backend
 - 💾 **Auto-Save**: All data is automatically saved to your browser's local storage
 - 📱 **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
 
