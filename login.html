@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SLC Water Records</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="logo.png" alt="SLC Water Records" class="login-logo" onerror="this.src='logo.svg'">
+                <h1>Welcome Back</h1>
+                <p>Sign in to manage your water records</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required
+                        autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#help" onclick="showPasswordHelp(); return false;" class="forgot-password">Need help?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+                <div class="demo-info">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Username: <code>admin</code> | Password: <code>admin123</code></p>
+                </div>
+            </form>
+
+            <div class="login-footer">
+                <p>Need access? <a href="#contact" onclick="showContactInfo(); return false;">Contact Administrator</a>
+                </p>
+                <p><a href="index.html">← Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Show password help
+        function showPasswordHelp() {
+            alert('Please use one of the demo credentials below to login.\n\nFor production use, contact your system administrator for credentials.');
+        }
+
+        // Show contact info
+        function showContactInfo() {
+            alert('To request access:\n\n📧 Email: admin@slcwater.com\n📞 Phone: Contact your supervisor\n\nDemo credentials are available on this page for testing.');
+        }
+    </script>
+</body>
+
+</html>

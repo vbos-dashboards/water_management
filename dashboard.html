@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SLC Water Records</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Header -->
+    <div class="dashboard-header">
+        <div class="header-left">
+            <a href="index.html" class="logo-link" title="Home">
+                <img src="logo.png" alt="SLC Logo" class="dashboard-logo" onerror="this.src='logo.svg'">
+            </a>
+            <div class="header-title">
+                <h1>💧 Water Records Management</h1>
+                <p>1.5 Liter Bottles Tracking System</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="username" id="currentUser">Loading...</div>
+                <div class="role">Administrator</div>
+            </div>
+            <button id="logoutBtn" class="btn btn-logout">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Layout with Sidebar -->
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="purchase">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-text">Record Purchase</span>
+                </a>
+                <a href="#" class="nav-item" data-section="sale">
+                    <span class="nav-icon">💰</span>
+                    <span class="nav-text">Record Sale</span>
+                </a>
+                <a href="#" class="nav-item" data-section="debt">
+                    <span class="nav-icon">💳</span>
+                    <span class="nav-text">Record Debt</span>
+                </a>
+                <a href="#" class="nav-item" data-section="purchase-history">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Purchase History</span>
+                </a>
+                <a href="#" class="nav-item" data-section="sales-history">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Sales History</span>
+                </a>
+                <a href="#" class="nav-item" data-section="debt-records">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">Debt Records</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <div class="card">
+                    <div class="summary-header">
+                        <h2>Inventory & Sales Summary</h2>
+                        <button id="clearAll" class="btn btn-danger">Clear All Data</button>
+                    </div>
+                    <div class="summary-grid">
+                        <div class="summary-item inventory">
+                            <div class="summary-label">Current Stock</div>
+                            <div class="summary-value" id="currentStock">0</div>
+                            <div class="summary-sublabel">bottles</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Bottles Sold</div>
+                            <div class="summary-value" id="totalBottles">0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Revenue</div>
+                            <div class="summary-value" id="totalRevenue">VT 0.00</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Cartons Purchased</div>
+                            <div class="summary-value" id="totalCartons">0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Investment</div>
+                            <div class="summary-value" id="totalInvestment">VT 0.00</div>
+                        </div>
+                        <div class="summary-item profit">
+                            <div class="summary-label">Net Profit</div>
+                            <div class="summary-value" id="netProfit">VT 0.00</div>
+                        </div>
+                        <div class="summary-item debt">
+                            <div class="summary-label">Outstanding Debts</div>
+                            <div class="summary-value" id="totalDebts">VT 0.00</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Customers in Debt</div>
+                            <div class="summary-value" id="debtCount">0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Purchase Section -->
+            <section id="purchase" class="content-section">
+                <div class="card">
+                    <h2>Record Carton Purchase</h2>
+                    <form id="purchaseForm">
+                        <div class="form-group">
+                            <label for="purchaseDate">Date:</label>
+                            <input type="date" id="purchaseDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cartons">Number of Cartons:</label>
+                            <input type="number" id="cartons" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bottlesPerCarton">Bottles per Carton:</label>
+                            <input type="number" id="bottlesPerCarton" min="1" value="12" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="costPerCarton">Cost per Carton:</label>
+                            <input type="number" id="costPerCarton" step="0.01" min="0" value="10.00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supplier">Supplier (optional):</label>
+                            <input type="text" id="supplier" placeholder="Supplier name">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Record Purchase</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Sale Section -->
+            <section id="sale" class="content-section">
+                <div class="card">
+                    <h2>Record New Sale</h2>
+                    <form id="saleForm">
+                        <div class="form-group">
+                            <label for="date">Date:</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Quantity (bottles):</label>
+                            <input type="number" id="quantity" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricePerBottle">Price per Bottle:</label>
+                            <input type="number" id="pricePerBottle" step="0.01" min="0" value="1.00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer">Customer (optional):</label>
+                            <input type="text" id="customer" placeholder="Customer name">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Record Sale</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Debt Section -->
+            <section id="debt" class="content-section">
+                <div class="card">
+                    <h2>Record Customer Debt</h2>
+                    <form id="debtForm">
+                        <div class="form-group">
+                            <label for="debtDate">Date:</label>
+                            <input type="date" id="debtDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="debtCustomer">Customer Name:</label>
+                            <input type="text" id="debtCustomer" placeholder="Customer name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="debtAmount">Amount:</label>
+                            <input type="number" id="debtAmount" step="0.01" min="0" value="0.00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="debtQuantity">Quantity (bottles):</label>
+                            <input type="number" id="debtQuantity" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="debtNotes">Notes (optional):</label>
+                            <input type="text" id="debtNotes" placeholder="Additional notes">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Record Debt</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Purchase History Section -->
+            <section id="purchase-history" class="content-section">
+                <div class="card">
+                    <h2>Purchase History</h2>
+                    <div class="table-container">
+                        <table id="purchaseTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Cartons</th>
+                                    <th>Bottles/Carton</th>
+                                    <th>Total Bottles</th>
+                                    <th>Cost/Carton</th>
+                                    <th>Total Cost</th>
+                                    <th>Supplier</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchaseTableBody">
+                                <tr class="empty-state">
+                                    <td colspan="8">No purchases recorded yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sales History Section -->
+            <section id="sales-history" class="content-section">
+                <div class="card">
+                    <h2>Sales History</h2>
+                    <div class="table-container">
+                        <table id="salesTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Quantity</th>
+                                    <th>Price/Bottle</th>
+                                    <th>Total</th>
+                                    <th>Customer</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTableBody">
+                                <tr class="empty-state">
+                                    <td colspan="6">No sales recorded yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Debt Records Section -->
+            <section id="debt-records" class="content-section">
+                <div class="card">
+                    <h2>Debt Records</h2>
+                    <div class="table-container">
+                        <table id="debtTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                    <th>Paid Date</th>
+                                    <th>Notes</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="debtTableBody">
+                                <tr class="empty-state">
+                                    <td colspan="8">No debts recorded yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', function () {
+            const isAuth = localStorage.getItem('slc_auth') || sessionStorage.getItem('slc_auth');
+            if (isAuth !== 'true') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Display current user
+            const username = localStorage.getItem('slc_user') || sessionStorage.getItem('slc_user');
+            if (username) {
+                document.getElementById('currentUser').textContent = username.charAt(0).toUpperCase() + username.slice(1);
+            }
+
+            // Initialize navigation
+            initializeNavigation();
+        });
+
+        // Logout handler
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('slc_auth');
+                localStorage.removeItem('slc_user');
+                sessionStorage.removeItem('slc_auth');
+                sessionStorage.removeItem('slc_user');
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Navigation handler
+        function initializeNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('.content-section');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetSection = this.getAttribute('data-section');
+
+                    // Remove active class from all nav items and sections
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+
+                    // Add active class to clicked nav item and corresponding section
+                    this.classList.add('active');
+                    document.getElementById(targetSection).classList.add('active');
+                });
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
+<script src="script.js"></script>
+</body>
+
+</html>

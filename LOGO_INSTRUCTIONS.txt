@@ -1,0 +1,23 @@
+# Logo Installation Instructions
+
+## How to Add Your SLC Logo
+
+1. Save your SLC Water Records Management logo image as `logo.png`
+2. Place it in the `c:\Users\jyaruel\water\` folder
+3. The logo should be in PNG format with a transparent background for best results
+4. Recommended size: 500x500 pixels or similar square dimensions
+
+The logo will automatically appear on:
+- Landing page (large, centered)
+- Login page (medium, top of form)
+- Dashboard header (small, left side)
+
+## Current Status
+The application is configured to use `logo.png` from the root water directory.
+Please add your logo file to complete the branding.
+
+## Alternative
+If you don't have a PNG file, you can:
+1. Take a screenshot of your logo
+2. Save it as `logo.png`
+3. Place it in the water folder

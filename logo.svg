@@ -1,0 +1,49 @@
+<!-- Fallback logo SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Dark gradient background -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a2332;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d3d6b;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e5aa8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00b4d8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e5aa8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="200" cy="200" r="190" fill="url(#bgGrad)"/>
+  
+  <!-- Mountains -->
+  <path d="M 100 180 L 150 120 L 200 160 L 250 100 L 300 160 L 300 200 L 100 200 Z" 
+        fill="url(#mountainGrad)" opacity="0.8"/>
+  
+  <!-- Water drop -->
+  <path d="M 200 140 C 200 140 170 180 170 210 C 170 227 183 240 200 240 C 217 240 230 227 230 210 C 230 180 200 140 200 140 Z" 
+        fill="url(#dropGrad)" stroke="#0d3d6b" stroke-width="2"/>
+  
+  <!-- Filing cabinet icon in drop -->
+  <rect x="190" y="190" width="20" height="15" fill="#fff" opacity="0.9" rx="1"/>
+  <rect x="190" y="207" width="20" height="8" fill="#fff" opacity="0.9" rx="1"/>
+  <circle cx="200" cy="197" r="1.5" fill="#1e5aa8"/>
+  <circle cx="200" cy="211" r="1.5" fill="#1e5aa8"/>
+  
+  <!-- Wave lines -->
+  <path d="M 120 230 Q 140 225 160 230 T 200 230 T 240 230 T 280 230" 
+        stroke="#00b4d8" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 120 245 Q 140 240 160 245 T 200 245 T 240 245 T 280 245" 
+        stroke="#00b4d8" stroke-width="2" fill="none" opacity="0.4"/>
+  
+  <!-- Text -->
+  <text x="200" y="285" font-family="Arial, sans-serif" font-size="48" font-weight="bold" 
+        fill="#2874d6" text-anchor="middle">SLC</text>
+  <text x="200" y="310" font-family="Arial, sans-serif" font-size="16" 
+        fill="#4a9eff" text-anchor="middle">WATER RECORDS</text>
+  <text x="200" y="330" font-family="Arial, sans-serif" font-size="12" 
+        fill="#4a9eff" text-anchor="middle" opacity="0.8">MANAGEMENT</text>
+</svg>

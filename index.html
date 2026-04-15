@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLC Water Records Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="landing-page">
+    <div class="landing-container">
+        <div class="landing-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="SLC Water Records Management" class="landing-logo"
+                    onerror="this.src='logo.svg'">
+            </div>
+
+            <h1 class="landing-title">SLC Water Records Management</h1>
+            <p class="landing-subtitle">Complete Water Sales & Inventory Tracking System</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Inventory Management</h3>
+                    <p>Track carton purchases and stock levels in real-time</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Sales Tracking</h3>
+                    <p>Record sales and monitor revenue performance</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analytics</h3>
+                    <p>View comprehensive reports and profit analysis</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Reliable</h3>
+                    <p>Your data is safe with local browser storage</p>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="login.html" class="btn btn-primary btn-large" id="getStartedBtn">Get Started</a>
+                <button onclick="scrollToFeatures()" class="btn btn-secondary btn-large">Learn More</button>
+            </div>
+        </div>
+
+        <footer class="landing-footer" id="about">
+            <p>&copy; 2026 SLC Water Records Management. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check if user is already authenticated
+        window.addEventListener('DOMContentLoaded', function () {
+            const isAuth = localStorage.getItem('slc_auth') || sessionStorage.getItem('slc_auth');
+            if (isAuth === 'true') {
+                // User is already logged in, redirect to dashboard
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Smooth scroll to features section
+        function scrollToFeatures() {
+            const features = document.querySelector('.features-grid');
+            if (features) {
+                features.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
+</body>
+
+</html>
